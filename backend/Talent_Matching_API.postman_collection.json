@@ -1,0 +1,315 @@
+{
+  "info": {
+    "name": "Talent Matching Agent API",
+    "description": "Complete API collection for Talent Matching Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Root - API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"]
+            }
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Matching",
+      "item": [
+        {
+          "name": "Match Candidates",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"srs\": \"Build a microservices application using Python, FastAPI, Docker, and PostgreSQL. Need experienced backend developers.\",\n  \"top_k\": 10,\n  \"min_score\": 0.5,\n  \"include_reasoning\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/match",
+              "host": ["{{base_url}}"],
+              "path": ["api", "match"]
+            }
+          }
+        },
+        {
+          "name": "Analyze SRS Only",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"srs\": \"Develop a mobile application using React Native and Firebase. Need frontend and mobile developers with 3+ years experience.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/analyze-srs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analyze-srs"]
+            }
+          }
+        },
+        {
+          "name": "Batch Match",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"srs_list\": [\n    \"Project 1: Build web app with React and Node.js\",\n    \"Project 2: Develop mobile app with Flutter\"\n  ],\n  \"top_k\": 5,\n  \"min_score\": 0.5,\n  \"include_reasoning\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/batch-match",
+              "host": ["{{base_url}}"],
+              "path": ["api", "batch-match"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidates - CRUD",
+      "item": [
+        {
+          "name": "Get All Candidates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"]
+            }
+          }
+        },
+        {
+          "name": "Get Candidate by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates/usr_001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates", "usr_001"]
+            }
+          }
+        },
+        {
+          "name": "Create Candidate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Johnson\",\n  \"position\": \"Full Stack Developer\",\n  \"skills\": [\"React\", \"Node.js\", \"MongoDB\", \"Docker\"],\n  \"experience_years\": 4,\n  \"total_ratings\": 4.7,\n  \"projects_completed\": 18,\n  \"availability\": \"available\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/candidates",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"]
+            }
+          }
+        },
+        {
+          "name": "Update Candidate",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"skills\": [\"React\", \"Node.js\", \"MongoDB\", \"Docker\", \"Kubernetes\"],\n  \"experience_years\": 5,\n  \"availability\": \"busy\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/candidates/usr_001",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates", "usr_001"]
+            }
+          }
+        },
+        {
+          "name": "Delete Candidate",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates/usr_test",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates", "usr_test"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Candidates - Filtering",
+      "item": [
+        {
+          "name": "Filter by Skills",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates?skills=Python,FastAPI",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"],
+              "query": [
+                {
+                  "key": "skills",
+                  "value": "Python,FastAPI"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Position",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates?position=Backend Developer",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"],
+              "query": [
+                {
+                  "key": "position",
+                  "value": "Backend Developer"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates?availability=available",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"],
+              "query": [
+                {
+                  "key": "availability",
+                  "value": "available"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter by Min Experience",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates?min_experience=5",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"],
+              "query": [
+                {
+                  "key": "min_experience",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Combined Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates?skills=Python,Docker&availability=available&min_experience=3",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates"],
+              "query": [
+                {
+                  "key": "skills",
+                  "value": "Python,Docker"
+                },
+                {
+                  "key": "availability",
+                  "value": "available"
+                },
+                {
+                  "key": "min_experience",
+                  "value": "3"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "item": [
+        {
+          "name": "Get Candidate Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/candidates/stats/overview",
+              "host": ["{{base_url}}"],
+              "path": ["api", "candidates", "stats", "overview"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

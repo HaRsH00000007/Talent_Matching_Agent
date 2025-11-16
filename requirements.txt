@@ -1,0 +1,47 @@
+# Core Dependencies
+python-dotenv
+numpy
+
+# AI/ML APIs (Lightweight)
+groq
+google-generativeai
+
+# Streamlit App
+streamlit
+pandas
+plotly
+
+# Backend (Future)
+# fastapi>=0.104.0
+# uvicorn>=0.24.0
+# pydantic>=2.5.0
+# FastAPI framework
+fastapi
+
+# ASGI server
+uvicorn[standard]==0.29.0
+
+# Pydantic for data validation
+pydantic
+pydantic-settings
+
+# CORS middleware
+starlette
+
+# Google Gemini API
+google-generativeai
+
+# Groq LLM API client
+groq
+
+# Embedding math
+numpy
+
+# Utility libraries
+python-dotenv
+
+# For JSON parsing & handling
+orjson
+
+# Optional — for better logs
+loguru

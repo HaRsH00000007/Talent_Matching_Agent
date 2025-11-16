@@ -1,0 +1,102 @@
+[
+  {
+    "id": "usr_001",
+    "name": "John Smith",
+    "position": "Senior Backend Developer",
+    "skills": ["Python", "FastAPI", "PostgreSQL", "Docker", "Redis", "AWS"],
+    "experience_years": 5,
+    "total_ratings": 4.8,
+    "projects_completed": 23,
+    "availability": "available"
+  },
+  {
+    "id": "usr_002",
+    "name": "Sarah Johnson",
+    "position": "Frontend Developer",
+    "skills": ["React", "TypeScript", "Next.js", "Tailwind CSS", "Jest"],
+    "experience_years": 3,
+    "total_ratings": 4.6,
+    "projects_completed": 15,
+    "availability": "available"
+  },
+  {
+    "id": "usr_003",
+    "name": "Mike Chen",
+    "position": "Full Stack Developer",
+    "skills": ["Node.js", "React", "MongoDB", "Express", "GraphQL", "Docker"],
+    "experience_years": 4,
+    "total_ratings": 4.7,
+    "projects_completed": 19,
+    "availability": "available"
+  },
+  {
+    "id": "usr_004",
+    "name": "Emily Davis",
+    "position": "DevOps Engineer",
+    "skills": ["Kubernetes", "Docker", "CI/CD", "AWS", "Terraform", "Python"],
+    "experience_years": 6,
+    "total_ratings": 4.9,
+    "projects_completed": 28,
+    "availability": "busy"
+  },
+  {
+    "id": "usr_005",
+    "name": "Alex Rodriguez",
+    "position": "Mobile Developer",
+    "skills": ["React Native", "Flutter", "iOS", "Android", "Firebase"],
+    "experience_years": 4,
+    "total_ratings": 4.5,
+    "projects_completed": 17,
+    "availability": "available"
+  },
+  {
+    "id": "usr_006",
+    "name": "Lisa Wang",
+    "position": "Data Engineer",
+    "skills": ["Python", "Apache Spark", "Airflow", "SQL", "Kafka", "AWS"],
+    "experience_years": 5,
+    "total_ratings": 4.8,
+    "projects_completed": 21,
+    "availability": "available"
+  },
+  {
+    "id": "usr_007",
+    "name": "David Brown",
+    "position": "Backend Developer",
+    "skills": ["Java", "Spring Boot", "MySQL", "Microservices", "RabbitMQ"],
+    "experience_years": 7,
+    "total_ratings": 4.7,
+    "projects_completed": 31,
+    "availability": "available"
+  },
+  {
+    "id": "usr_008",
+    "name": "Jessica Taylor",
+    "position": "UI/UX Designer",
+    "skills": ["Figma", "Adobe XD", "User Research", "Prototyping", "HTML/CSS"],
+    "experience_years": 4,
+    "total_ratings": 4.6,
+    "projects_completed": 25,
+    "availability": "available"
+  },
+  {
+    "id": "usr_009",
+    "name": "Ryan Martinez",
+    "position": "ML Engineer",
+    "skills": ["Python", "TensorFlow", "PyTorch", "scikit-learn", "MLOps"],
+    "experience_years": 3,
+    "total_ratings": 4.5,
+    "projects_completed": 12,
+    "availability": "available"
+  },
+  {
+    "id": "usr_010",
+    "name": "Amanda Lee",
+    "position": "QA Engineer",
+    "skills": ["Selenium", "Pytest", "API Testing", "Cypress", "Performance Testing"],
+    "experience_years": 4,
+    "total_ratings": 4.7,
+    "projects_completed": 22,
+    "availability": "available"
+  }
+]
